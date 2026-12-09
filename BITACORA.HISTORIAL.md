@@ -10,6 +10,12 @@ Archivo de entradas antiguas de `BITACORA.md`, resumidas. Más reciente arriba.
 
 ## Historial
 
+### 2026-10-19 — Correo de la marca (entrada 29)
+
+- `contacto@binalis.com.py` funcionando en Zoho Mail; DNS cargado a mano en Cloudflare (sin dar a Zoho acceso al DNS), DKIM verificado contra 1.1.1.1 y 8.8.8.8.
+- Se eligió la cuenta `contacto` (no personal) como dirección pública. Sumada al pie (RF-09) desde `src/contact.ts`, con e2e.
+- Pendiente del dueño: dos correos "Credits purchase confirmation" a la misma hora; confirmar si fue crédito de regalo o doble cobro.
+
 ### 2026-10-19 — SEO básico (entrada 28)
 
 - Canonical y Open Graph en cada página (#57); imagen para compartir `public/og-image.png` generada con `pnpm icons` desde el titular de `Hero.astro` (si cambia el titular, regenerarla).

@@ -40,7 +40,7 @@ Estado actual y trabajo reciente. Se actualiza al cerrar **cada** sesión. Cuand
 
 ## Próximo paso
 
-**Siguiente tarea: las redes sociales (punto 1).** Los títulos con postura ya están aprobados y van en su propio PR. Queda abierto el #142 de Dependabot (9 actualizaciones menores).
+**Siguiente tarea: las redes sociales (punto 1).** Los títulos con postura ya están aprobados y van en su propio PR. Dependabot al día (#146 rehecho a mano en `chore/bump-wrangler`).
 
 Al empezar en otra PC: `git pull` en `main` y `pnpm install`. Si Playwright no tiene Chromium: `pnpm exec playwright install chromium`. `pnpm build && pnpm test:e2e` debe dar **86 pasadas y 2 salteadas**. Si `pnpm` no existe y `corepack enable` da EPERM: `npm install -g pnpm@11.20.0`.
 
@@ -51,6 +51,15 @@ Pendientes, en orden:
 3. **Resultado de YERON** con los números reales al cierre de la campaña (15 de enero de 2027).
 
 ## Entradas
+
+### 2026-12-09 (44)
+
+- Falló el #146 de Dependabot (8 actualizaciones menores) en el check "Dependencias": `pnpm audit --audit-level=high` encontró `ws <8.23.0` (GHSA-37g9-w4hg-h9qr) vía `wrangler > miniflare`. También afecta a `main`: el aviso es nuevo, no lo trajo el PR.
+- Se cerró el #146 y se rehízo en `chore/bump-wrangler`, con las mismas 8 actualizaciones pero `wrangler 4.171.1`, cuyo miniflare trae `ws 8.23.1` y `undici 7.30.2`.
+- No se usó `wrangler 4.172.1`: es más nueva que la antigüedad mínima de pnpm, y `pnpm add` la saltaba agregando `minimumReleaseAgeExclude` a `pnpm-workspace.yaml`. Se descartó para no anular esa protección.
+- Se quitó el override `miniflare>undici` (atajo marcado como `shortcut:`), porque miniflare ya trae undici >= 7.30.1.
+- Al subir eslint aparecieron avisos crítico y alto de `cross-spawn <7.1.1`. eslint pide `^7.0.6`, así que `pnpm update cross-spawn` lo llevó a 7.1.2 sin override. El audit `high` queda limpio (5 avisos bajos o moderados).
+- lint, typecheck, test y build en verde en local.
 
 ### 2026-11-27 (43)
 
@@ -198,13 +207,3 @@ Pendientes, en orden:
 - Trampas: axe mide el contraste de un bloque a mitad de su aparición, así que la prueba de accesibilidad baja hasta el final antes de medir (y otra prueba falla si algún bloque queda semitransparente ahí, verificado rompiendo el rango). El aro dibujado con `stroke-dashoffset` dejaba una línea en la unión del trazo: se anima `stroke-dasharray` con relleno `backwards`. `pnpm icons` leía el `<h1>` sin etiquetas internas: ahora las quita.
 - Python en Windows escribe CRLF: después de editar con un script, correr Prettier.
 - E2E 56/56. PRs #62 (correo, número y salto) y #63 (rediseño, encima de #62).
-
-### 2026-10-19 (29)
-
-- Correo `contacto@binalis.com.py` funcionando en Zoho Mail (ver "Configuración fuera del repo"). El dueño creó la cuenta y pagó; Claude cargó los registros DNS en Cloudflare con Claude in Chrome, con permiso del dueño.
-- Las opciones "Iniciar sesión en mi DNS" y "Configurar automáticamente" de Zoho no se usaron, porque le daban a Zoho permiso para editar el DNS de Cloudflare.
-- Antes de cargar el DKIM se validó que la clave fuera una clave RSA válida. Después se comparó carácter por carácter con lo publicado en 1.1.1.1 y 8.8.8.8. Zoho marcó en verde MX, SPF y DKIM.
-- La casilla es la cuenta `contacto` y no `marthinmeza`, porque es la dirección pública de la marca y no depende de una persona.
-- El dueño la conectó a Outlook para Windows por IMAP.
-- Pie (RF-09): se suma `contacto@binalis.com.py` con `mailto:`, definido en `src/contact.ts` junto al WhatsApp. La e2e del pie revisa el link. 46/46.
-- Pendiente del dueño: en la bandeja llegaron dos correos "Credits purchase confirmation" a la misma hora. Hay que confirmar si uno es el crédito de regalo del plan anual o si hubo un doble cobro.
